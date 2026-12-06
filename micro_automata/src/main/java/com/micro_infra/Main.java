@@ -43,6 +43,7 @@ public class Main {
 
     LMList = messageUtils.asembleMessages(LMList);
     for(LocalMessage lm : LMList){
+      System.out.println(lm);
       System.out.println(lm.getMessageContent());
       System.out.println("");
     }

@@ -77,38 +77,16 @@ public class LocalMessage {
     this.contentByte = Arrays.copyOfRange(message, pos, message.length);
   }
 
-  void addString(ByteArrayOutputStream parent, String msg, Boolean excludeHeader) throws Exception {
-    byte[] msgBytes = msg.getBytes("UTF-8");
-    if (!excludeHeader) {
-      parent.write(msgBytes.length);
-    }
-    parent.write(msgBytes);
-  }
-
-  void addString(ByteArrayOutputStream parent, String msg) throws Exception {
-    this.addString(parent, msg, false);
-  }
-
-  void addShort(ByteArrayOutputStream parent, int value) {
-    parent.write((value >> 8) & 0xFF);
-    parent.write(value & 0xFF);
-  }
-
-  void addLong(ByteArrayOutputStream parent, long value) {
-    for (int i = 7; i >= 0; i--) {
-      parent.write((int) (value >>> (i * 8)) & 0xFF);
-    }
-  }
 
   private ByteArrayOutputStream generateHeaderBytes(String chain) throws Exception {
     ByteArrayOutputStream header = new ByteArrayOutputStream();
-    addString(header, "MICRO_FACTORY", true);
-    addString(header, chain);
-    addLong(header, this.time.toEpochMilli());
-    addString(header, this.app);
-    addString(header, this.automataName);
-    addString(header, this.ip);
-    addString(header, this.contentType.toString());
+    messageUtils.addStringByteStrean(header, "MICRO_FACTORY", true);
+    messageUtils.addStringByteStrean(header, chain);
+    messageUtils.addLongByteStrean(header, this.time.toEpochMilli());
+    messageUtils.addStringByteStrean(header, this.app);
+    messageUtils.addStringByteStrean(header, this.automataName);
+    messageUtils.addStringByteStrean(header, this.ip);
+    messageUtils.addStringByteStrean(header, this.contentType.toString());
 
     return header;
   }
@@ -138,8 +116,8 @@ public class LocalMessage {
     for (int i = 0; i < parts; i++) {
       ByteArrayOutputStream message = new ByteArrayOutputStream();
       header.writeTo(message);
-      this.addShort(message, i + 1);
-      this.addShort(message, parts);
+      messageUtils.addShortByteStrean(message, i + 1);
+      messageUtils.addShortByteStrean(message, parts);
 
       int from = i * chunkSize;
       int to = Math.min(from + chunkSize, messageContentBytes.length);

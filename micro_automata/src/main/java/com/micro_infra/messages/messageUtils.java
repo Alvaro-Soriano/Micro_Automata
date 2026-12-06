@@ -1,5 +1,6 @@
 package com.micro_infra.messages;
 
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -7,6 +8,34 @@ import java.util.List;
 import java.util.Map;
 
 public class messageUtils {
+
+
+
+  public static void addStringByteStrean(ByteArrayOutputStream parent, String msg, Boolean excludeHeader) throws Exception {
+    byte[] msgBytes = msg.getBytes("UTF-8");
+    if (!excludeHeader) {
+      parent.write(msgBytes.length);
+    }
+    parent.write(msgBytes);
+  }
+
+  public static void addStringByteStrean(ByteArrayOutputStream parent, String msg) throws Exception {
+    messageUtils.addStringByteStrean(parent, msg, false);
+  }
+
+  public static void addShortByteStrean(ByteArrayOutputStream parent, int value) {
+    parent.write((value >> 8) & 0xFF);
+    parent.write(value & 0xFF);
+  }
+
+  public static void addLongByteStrean(ByteArrayOutputStream parent, long value) {
+    for (int i = 7; i >= 0; i--) {
+      parent.write((int) (value >>> (i * 8)) & 0xFF);
+    }
+  }
+
+
+
   private static final class messageGroup{
     final LocalMessage[] parts;
     int count,bytes;
