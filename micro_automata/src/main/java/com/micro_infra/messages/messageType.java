@@ -3,7 +3,7 @@ package com.micro_infra.messages;
 public enum messageType {
   JSON("JSON"),
   STRING("STRING"),
-  ERROR("TEXT");
+  ERROR("ERROR");
 
   private final String value;
 

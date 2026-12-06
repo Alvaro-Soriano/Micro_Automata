@@ -1,12 +1,10 @@
 package com.micro_infra.networks;
 
 import java.net.DatagramPacket;
-import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.MulticastSocket;
 import java.net.SocketTimeoutException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +19,7 @@ public class discoverClient {
   }
 
   public List<byte[]> hearUDPPackages(long milis) throws Exception{
-    List<byte[]> messages = new ArrayList();
+    List<byte[]> messages = new ArrayList<>();
     byte[] buffer = new byte[65507];
     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
     InetAddress group = InetAddress.getByName("239.255.0.1");
