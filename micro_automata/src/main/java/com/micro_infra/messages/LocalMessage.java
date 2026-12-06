@@ -2,7 +2,6 @@ package com.micro_infra.messages;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.Instant;
@@ -23,7 +22,7 @@ public class LocalMessage {
   private final String ip;
   private final messageType contentType;
   private String messageContent;
-  private byte[] content;
+  private byte[] contentByte;
 
   public LocalMessage(String automataName, String ip, messageType contentType, String messageContent) {
     this.automataName = automataName;
@@ -75,7 +74,7 @@ public class LocalMessage {
     this.total = ((message[pos + 2] & 0xFF) << 8) | (message[pos + 3] & 0xFF);
     pos += 4;
 
-    this.content = Arrays.copyOfRange(message, pos, message.length);
+    this.contentByte = Arrays.copyOfRange(message, pos, message.length);
   }
 
   void addString(ByteArrayOutputStream parent, String msg, Boolean excludeHeader) throws Exception {
@@ -183,7 +182,7 @@ public class LocalMessage {
     return ip;
   }
 
-  public messageType getContentType() {
+  public messageType getByteContentType() {
     return contentType;
   }
 
@@ -191,10 +190,10 @@ public class LocalMessage {
     return messageContent;
   }
 
-  protected byte[] getContent() {
-    return content;
+  protected byte[] getByteContent() {
+    return contentByte;
   }
-  
+
   protected void setIndex(int index){
     this.index = index;
   }
@@ -205,6 +204,7 @@ public class LocalMessage {
 
   protected void setContent(String content){
     this.messageContent = content;
+    this.contentByte = null;
   }
 
 
